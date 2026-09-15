@@ -14,7 +14,6 @@
 ------------------
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
---
 hl.monitor({
 	output = "eDP-1",
 	mode = "highrr",
@@ -400,3 +399,16 @@ hl.config({
 -- screenshots
 hl.permission("/usr/(bin|local/bin)/grim", "screencopy", "allow")
 hl.bind(mainMod .. " + p", hl.dsp.exec_cmd('grim -g "$(slurp -d)" - | wl-copy'))
+
+-- Floating and pinning rules for Chrome / Firefox Picture-in-Picture
+hl.window_rule({
+	match = {
+		title = "^(Picture[- ]in[- ]picture)$",
+	},
+	float = true,
+	pin = true,
+	persistent_size = true,
+
+	-- size = { "(monitor_w * 0.25)", "(monitor_h * 0.25)" },
+	move = { "(monitor_w - window_w - 20)", "(monitor_h - window_h - 20)" },
+})
