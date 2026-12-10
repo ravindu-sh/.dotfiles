@@ -22,12 +22,12 @@ modmap:
         alone: Esc
         alone_timeout_millis: 500
 
-  # - name: Esc to Grave (external keyboard)
-  #   mode: default
-  #   device:
-  #     only: "AT Translated Set 2 keyboard"
-  #   remap:
-  #     Esc: Grave
+  - name: Esc to Grave (external keyboard)
+    mode: default
+    device:
+      only: "JP USB Keyboard"
+    remap:
+      Esc: Grave
 
 keymap:
   # Profile switcher
